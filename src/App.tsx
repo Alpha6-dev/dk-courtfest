@@ -1,7 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import LandingPage from './pages/LandingPage'
 import Sports from './pages/Sports'
-import Register from './pages/Register'
 import BuyClosed from './pages/BuyClosed'
 import Ticket from './pages/Ticket'
 import Pay from './pages/Pay'
@@ -33,7 +32,7 @@ export default function App() {
       <Route path="/open-runs" element={<LandingPage page="open-runs" />} />
       <Route path="/galerie" element={<LandingPage page="galerie" />} />
       <Route path="/rejoindre" element={<LandingPage page="rejoindre" />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/register" element={<BuyClosed registration />} />
       <Route path="/buy" element={<BuyClosed />} />
       <Route path="/ticket/:token" element={<Ticket />} />
       <Route path="/pay/:membershipId" element={<Pay />} />

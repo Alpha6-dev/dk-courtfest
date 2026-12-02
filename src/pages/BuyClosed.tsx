@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { readLang, saveLang, type Lang } from './buy/data'
 
-// Shown at /buy while there is no edition on sale (the 13 December 2026 edition was cancelled on
+// Shown at /buy and /register while there is no edition on sale (the 13 December 2026 edition was cancelled on
 // 2 December 2026). The checkout in Buy.tsx is kept for the next edition: point the route back to it.
 const COPY: Record<Lang, { eyebrow: string; title: string; body: string; refund: string; cta: string; home: string; other: string }> = {
   fr: {
@@ -27,7 +27,7 @@ const COPY: Record<Lang, { eyebrow: string; title: string; body: string; refund:
 
 const BTN = { display: 'inline-block', padding: '14px 24px', borderRadius: 999, fontSize: 13, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase' } as const
 
-export default function BuyClosed() {
+export default function BuyClosed({ registration = false }: { registration?: boolean }) {
   const [lang, setLang] = useState<Lang>(readLang)
   const t = COPY[lang]
   const toggle = () => {
@@ -48,7 +48,7 @@ export default function BuyClosed() {
         >
           {t.other}
         </button>
-        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#F6B43C' }}>{t.eyebrow}</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#F6B43C' }}>{registration ? (lang === 'fr' ? 'Inscriptions fermées' : 'Registrations closed') : t.eyebrow}</div>
         <h1 style={{ fontFamily: '"Anton", sans-serif', fontWeight: 400, fontSize: 'clamp(36px, 7vw, 64px)', lineHeight: 0.95, margin: '14px 0 0', textTransform: 'uppercase' }}>{t.title}</h1>
         <p style={{ margin: '22px 0 0', fontSize: 16, lineHeight: 1.6, color: '#D7D1C8' }}>{t.body}</p>
         <p style={{ margin: '12px 0 0', fontSize: 16, lineHeight: 1.6, color: '#D7D1C8' }}>{t.refund}</p>
