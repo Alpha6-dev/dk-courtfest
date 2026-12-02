@@ -41,7 +41,7 @@
       href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <!-- Main event rich snippet: Courtfest Dakar 2026, Sunday 13 December 2026 at Terrain Djily Mbaye. All-day event, hence date-only start and end; prices mirror src/pages/Buy.tsx. -->
+    <!-- Main event rich snippet: Courtfest Dakar 2026, Sunday 13 December 2026 at Terrain Djily Mbaye, cancelled on 2 December 2026 (search engines are told through eventStatus; ticket offers removed). -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -50,7 +50,7 @@
       "sport": "Basketball",
       "startDate": "2026-12-13",
       "endDate": "2026-12-13",
-      "eventStatus": "https://schema.org/EventScheduled",
+      "eventStatus": "https://schema.org/EventCancelled",
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
       "location": {
         "@type": "Place",
@@ -59,15 +59,7 @@
       },
       "organizer": { "@type": "Organization", "name": "Alpha 6 Sports", "url": "https://courtfest.com" },
       "image": "https://courtfest.com/og-cover.jpg",
-      "description": "Courtfest à Dakar, dimanche 13 décembre 2026 : open runs 5×5, musique, streetwear, jeunesse.",
-      "isAccessibleForFree": false,
-      "offers": [
-        { "@type": "Offer", "name": "Général (prévente)", "price": "6000", "priceCurrency": "XOF", "validThrough": "2026-11-29T23:59:59+00:00", "url": "https://courtfest.com/buy", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Général", "price": "8000", "priceCurrency": "XOF", "validFrom": "2026-11-30T00:00:00+00:00", "url": "https://courtfest.com/buy", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "VIP (prévente)", "price": "11000", "priceCurrency": "XOF", "validThrough": "2026-11-29T23:59:59+00:00", "url": "https://courtfest.com/buy", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "VIP", "price": "13000", "priceCurrency": "XOF", "validFrom": "2026-11-30T00:00:00+00:00", "url": "https://courtfest.com/buy", "availability": "https://schema.org/InStock" },
-        { "@type": "Offer", "name": "Enfant (5 à 12 ans)", "price": "3000", "priceCurrency": "XOF", "url": "https://courtfest.com/buy", "availability": "https://schema.org/InStock" }
-      ]
+      "description": "Courtfest à Dakar, édition du dimanche 13 décembre 2026 annulée. Open runs chaque mardi à la Corniche."
     }
     </script>
     <!-- Static fallback; BrandProvider updates this to "{City} CourtFest · …" once the active edition loads. -->

@@ -1,6 +1,6 @@
 # DK CourtFest: Event Platform
 
-> Dakar · Basket · Culture. Registration, CRM, ticketing & check-in for the Courtfest street basketball events in Dakar. Next main event: **Courtfest Dakar 2026, Sunday 01·11·2026** (all day; venue to be fixed). Founding edition: Place de l'Indépendance, 08·06·2026.
+> Dakar · Basket · Culture. Registration, CRM, ticketing & check-in for the Courtfest street basketball events in Dakar. Main event: **Courtfest Dakar 2026 (Sunday 13·12·2026, Terrain Djily Mbaye) was cancelled on 02·12·2026**, no new date yet; ticketing is closed and /buy shows a notice (src/pages/BuyClosed.tsx). Founding edition: Place de l'Indépendance, 08·06·2026.
 
 Part of the **Alpha 6 / Tech 6** stack: **React 19 + Vite + Tailwind 4 + TypeScript**, with **Supabase** (Postgres) as the database backbone. Built to the [DK CourtFest Graphic Chart V1.0](https://dkcourtfest.com).
 
