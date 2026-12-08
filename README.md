@@ -19,7 +19,7 @@ Part of the **Alpha 6 / Tech 6** stack: **React 19 + Vite + Tailwind 4 + TypeScr
 | Check-in: manual + camera scan, live headcount | ✅ `/admin/checkin` |
 | **Offline-first check-in PWA** (local ticket cache + queued sync, installable) | ✅ |
 | **Tournament + live broadcast overlays** (matches, realtime scoring, OBS overlays) | ✅ `/admin/matches`, `/overlay/*` |
-| **Mobile-money payments** (Wave + Orange Money + card via CinetPay) | ✅ deployed, add merchant key, see [PAYMENTS.md](./PAYMENTS.md) |
+| **Ticket payments** (Hello-Tix for Wave and card, Orange Money by transfer, cash at the door) | ✅ no online gateway in the app, see [PAYMENTS.md](./PAYMENTS.md) |
 | **Analytics + SYSCOHADA ledger export** | ✅ `/admin/analytics` |
 | Hosting: GitHub Actions → Hostinger FTP auto-deploy | ✅ see [DEPLOY.md](./DEPLOY.md) |
 | **DK Academy**: training categories, public enrollment, athletes/sessions/attendance | ✅ `/academy`, `/admin/athletes`, `/admin/sessions` |
