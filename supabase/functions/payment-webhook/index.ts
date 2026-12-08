@@ -6,6 +6,15 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
+// Server-side key: the new named secret key first, the legacy service_role key as fallback until it is retired.
+function secretKey(): string {
+  try {
+    const keys = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') ?? '{}')
+    if (typeof keys.default === 'string' && keys.default) return keys.default
+  } catch { /* fall back to the legacy variable */ }
+  return Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+}
+
 Deno.serve(async (req) => {
   try {
     // CinetPay posts form-encoded: cpm_trans_id = our payment.id (transaction_id).
