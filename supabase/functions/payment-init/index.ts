@@ -125,7 +125,7 @@ Deno.serve(async (req) => {
   try {
     const body = await req.json()
     const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!
-    const supabase = createClient(SUPABASE_URL, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const supabase = createClient(SUPABASE_URL, secretKey())
     const siteUrl = Deno.env.get('SITE_URL') ?? 'https://courtfest.com'
     const provider = activeProvider() ?? 'paydunya'
 

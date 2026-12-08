@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
 
     const apikey = Deno.env.get('CINETPAY_API_KEY')
     const site_id = Deno.env.get('CINETPAY_SITE_ID')
-    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, secretKey())
 
     // Verify with CinetPay (source of truth).
     const check = await fetch('https://api-checkout.cinetpay.com/v2/payment/check', {

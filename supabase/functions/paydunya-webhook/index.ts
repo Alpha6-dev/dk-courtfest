@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
     const failed = check?.status === 'cancelled'
     if (!paymentId) paymentId = check?.custom_data?.payment_id
 
-    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const supabase = createClient(Deno.env.get('SUPABASE_URL')!, secretKey())
 
     if (completed || failed) {
       // Match by payment id from custom_data, falling back to the stored invoice token.
