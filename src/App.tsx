@@ -35,7 +35,6 @@ export default function App() {
       <Route path="/register" element={<BuyClosed registration />} />
       <Route path="/buy" element={<BuyClosed />} />
       <Route path="/ticket/:token" element={<Ticket />} />
-      <Route path="/pay/:membershipId" element={<Pay />} />
 
       {/* DK Academy (training) */}
       <Route path="/academy" element={<AcademyHome />} />
