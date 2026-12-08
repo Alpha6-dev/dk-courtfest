@@ -51,22 +51,18 @@ export default function Athletes() {
 
   async function bill(r: Row) {
     const fee = r.categories?.monthly_fee_xof ?? 0
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('memberships')
       .insert({ athlete_id: r.id, period: thisPeriod(), amount_xof: fee, status: 'due' })
-      .select()
-      .single()
     if (error) return toast.error(error.message)
 
-    // Shareable Wave/Orange Money payment link for the guardian.
-    const link = `${window.location.origin}/pay/${data.id}`
-    await navigator.clipboard?.writeText(link).catch(() => {})
+    // No online payment: the guardian is reminded by WhatsApp and pays the academy directly.
     const wa = r.guardian_phone
       ? `https://wa.me/${r.guardian_phone.replace(/[^\d]/g, '')}?text=${encodeURIComponent(
-          `DK Academy : cotisation ${thisPeriod()} de ${r.first_name} (${fee.toLocaleString('fr-FR')} XOF). Payer par Wave/Orange Money : ${link}`,
+          `DK Academy : cotisation ${thisPeriod()} de ${r.first_name} (${fee.toLocaleString('fr-FR')} XOF).`,
         )}`
       : null
-    toast.success(`Cotisation ${thisPeriod()} créée · lien de paiement copié.`, {
+    toast.success(`Cotisation ${thisPeriod()} créée.`, {
       action: wa ? { label: 'WhatsApp', onClick: () => window.open(wa, '_blank') } : undefined,
       duration: 8000,
     })
