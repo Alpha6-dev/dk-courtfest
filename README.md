@@ -25,7 +25,7 @@ Part of the **Alpha 6 / Tech 6** stack: **React 19 + Vite + Tailwind 4 + TypeScr
 | **DK Academy**: training categories, public enrollment, athletes/sessions/attendance | ✅ `/academy`, `/admin/athletes`, `/admin/sessions` |
 | **Alpha 6 Sports umbrella**: portfolio + sponsor hub | ✅ `/sports` |
 
-**All planned phases (0–5) + Academy + umbrella built.** Remaining = your accounts: CinetPay key, FTP secrets, first admin user.
+**All planned phases (0–5) + Academy + umbrella built.** Remaining = your accounts: FTP secrets, first admin user.
 
 ### Alpha 6 Sports platform
 One codebase + one Supabase backend now powers three surfaces, sharing the design system and admin:
@@ -34,7 +34,7 @@ One codebase + one Supabase backend now powers three surfaces, sharing the desig
 - Later these can map to subdomains (academy.dkcourtfest.com) at the host without code changes.
 
 ### Payments (Wave / Orange Money)
-Public buy page `/buy` → `payment-init` Edge Function → CinetPay hosted checkout (Wave + Orange Money + card) → `payment-webhook` verifies & marks paid. Functions are deployed; add `CINETPAY_API_KEY` + `CINETPAY_SITE_ID` secrets to activate.
+Public buy page `/buy` → Hello-Tix checkout (Wave + card) or Orange Money transfer confirmed on WhatsApp. No payment Edge Functions: the PayDunya/CinetPay integration was removed, see [PAYMENTS.md](./PAYMENTS.md).
 
 ### Broadcast overlays (OBS)
 Add as **Browser Sources** in OBS: transparent background, update live via Supabase Realtime as the admin scores in `/admin/matches`:
@@ -70,7 +70,6 @@ Run the migrations in order in the Supabase SQL editor (or `supabase db push`), 
 ## Project layout
 ```
 supabase/migrations/   SQL schema + RLS + RPCs  ← the "database to work with"
-supabase/functions/    payment-init + payment-webhook (Edge Function scaffold)
 supabase/seed.sql      first edition row
 src/lib/               supabase client, active-edition resolver
 src/types/db.ts        TS types mirroring the schema
